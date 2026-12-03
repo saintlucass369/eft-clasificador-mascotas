@@ -1,0 +1,282 @@
+{
+  "semilla": 1102,
+  "modo_rapido": false,
+  "epocas_max": 35,
+  "clases": [
+    "Bombay",
+    "Russian_Blue",
+    "Sphynx",
+    "great_pyrenees",
+    "newfoundland",
+    "samoyed"
+  ],
+  "particion": {
+    "train": 684,
+    "val": 228,
+    "test": 228
+  },
+  "linea_base_color_val_acc": 0.34210526315789475,
+  "test": [
+    {
+      "modelo": "A · MLP base",
+      "accuracy": 0.5263157894736842,
+      "precision_macro": 0.5270947582191153,
+      "recall_macro": 0.5263157894736842,
+      "f1_macro": 0.5215906661558836,
+      "f1_min_raza": 0.37681159420289856,
+      "params": 6424838,
+      "brecha_pp": 46.92982456140351,
+      "tiempo_entren_s": 19.1,
+      "latencia_ms": 0.8347278000049604
+    },
+    {
+      "modelo": "B · CNN base",
+      "accuracy": 0.7719298245614035,
+      "precision_macro": 0.7717704311454311,
+      "recall_macro": 0.7719298245614036,
+      "f1_macro": 0.7699126064194557,
+      "f1_min_raza": 0.6575342465753424,
+      "params": 521606,
+      "brecha_pp": 30.263157894736846,
+      "tiempo_entren_s": 78.9,
+      "latencia_ms": 2.5560427000073105
+    },
+    {
+      "modelo": "C · CNN mejorada",
+      "accuracy": 0.7631578947368421,
+      "precision_macro": 0.7681207791002292,
+      "recall_macro": 0.7631578947368421,
+      "f1_macro": 0.7625598653319985,
+      "f1_min_raza": 0.5217391304347826,
+      "params": 521606,
+      "brecha_pp": 13.304093567251464,
+      "tiempo_entren_s": 90.3,
+      "latencia_ms": 1.973040833339231
+    },
+    {
+      "modelo": "D · ResNet18 transfer",
+      "accuracy": 0.9605263157894737,
+      "precision_macro": 0.9622113352763507,
+      "recall_macro": 0.9605263157894738,
+      "f1_macro": 0.9604524568998253,
+      "f1_min_raza": 0.9166666666666666,
+      "params": 11179590,
+      "brecha_pp": 0.7309941520467933,
+      "tiempo_entren_s": 134.0,
+      "latencia_ms": 12.31028460000137
+    }
+  ],
+  "ablacion_resumen": [
+    {
+      "config": "base",
+      "val_acc_media": 0.7192982456140351,
+      "val_acc_std": 0.037983570341422815,
+      "val_f1_media": 0.7197487554959774,
+      "val_loss_media": 0.813429057598114,
+      "brecha_pp_media": 28.070175438596493,
+      "epocas_media": 35.0,
+      "mejora_vs_base_pp": 0.0
+    },
+    {
+      "config": "+ dropout",
+      "val_acc_media": 0.7646198830409356,
+      "val_acc_std": 0.009130114032746165,
+      "val_f1_media": 0.7640730939764756,
+      "val_loss_media": 0.6781761447588602,
+      "brecha_pp_media": 23.53801169590643,
+      "epocas_media": 35.0,
+      "mejora_vs_base_pp": 4.532163742690054
+    },
+    {
+      "config": "+ augmentation",
+      "val_acc_media": 0.7836257309941521,
+      "val_acc_std": 0.02493965220647949,
+      "val_f1_media": 0.7839969600624666,
+      "val_loss_media": 0.6296747326850891,
+      "brecha_pp_media": 21.34502923976608,
+      "epocas_media": 35.0,
+      "mejora_vs_base_pp": 6.432748538011701
+    },
+    {
+      "config": "+ weight decay (L2)",
+      "val_acc_media": 0.7397660818713451,
+      "val_acc_std": 0.02163545115050989,
+      "val_f1_media": 0.7401334446919517,
+      "val_loss_media": 0.7875502109527588,
+      "brecha_pp_media": 26.023391812865498,
+      "epocas_media": 35.0,
+      "mejora_vs_base_pp": 2.046783625730997
+    },
+    {
+      "config": "+ early stopping",
+      "val_acc_media": 0.7236842105263158,
+      "val_acc_std": 0.0389833088478754,
+      "val_f1_media": 0.7235650785130606,
+      "val_loss_media": 0.7741866111755371,
+      "brecha_pp_media": 27.63157894736842,
+      "epocas_media": 28.0,
+      "mejora_vs_base_pp": 0.43859649122807154
+    },
+    {
+      "config": "completa",
+      "val_acc_media": 0.7485380116959064,
+      "val_acc_std": 0.019777411196591644,
+      "val_f1_media": 0.7483255829361175,
+      "val_loss_media": 0.6434277892112732,
+      "brecha_pp_media": 19.20077972709551,
+      "epocas_media": 35.0,
+      "mejora_vs_base_pp": 2.923976608187129
+    }
+  ],
+  "busqueda_hp": [
+    {
+      "lr": 0.0003,
+      "p1": 0.4,
+      "val_acc": 0.75,
+      "val_f1": 0.7505547820167703,
+      "val_loss": 0.7257726192474365,
+      "brecha_pp": 14.035087719298245,
+      "epocas_corridas": 35,
+      "mejor_epoca": 35
+    },
+    {
+      "lr": 0.0003,
+      "p1": 0.6,
+      "val_acc": 0.6973684210526315,
+      "val_f1": 0.6950985259833119,
+      "val_loss": 0.8240525722503662,
+      "brecha_pp": 9.064327485380119,
+      "epocas_corridas": 35,
+      "mejor_epoca": 32
+    },
+    {
+      "lr": 0.0007,
+      "p1": 0.4,
+      "val_acc": 0.7675438596491229,
+      "val_f1": 0.7676172693420633,
+      "val_loss": 0.629734992980957,
+      "brecha_pp": 17.397660818713444,
+      "epocas_corridas": 35,
+      "mejor_epoca": 30
+    },
+    {
+      "lr": 0.0007,
+      "p1": 0.6,
+      "val_acc": 0.7324561403508771,
+      "val_f1": 0.7327636063778634,
+      "val_loss": 0.6993767619132996,
+      "brecha_pp": 13.742690058479534,
+      "epocas_corridas": 35,
+      "mejor_epoca": 34
+    },
+    {
+      "lr": 0.002,
+      "p1": 0.4,
+      "val_acc": 0.7982456140350878,
+      "val_f1": 0.7991923686811759,
+      "val_loss": 0.5982267260551453,
+      "brecha_pp": 13.304093567251464,
+      "epocas_corridas": 35,
+      "mejor_epoca": 34
+    },
+    {
+      "lr": 0.002,
+      "p1": 0.6,
+      "val_acc": 0.7236842105263158,
+      "val_f1": 0.7240395331570099,
+      "val_loss": 0.690116286277771,
+      "brecha_pp": 13.157894736842103,
+      "epocas_corridas": 35,
+      "mejor_epoca": 34
+    }
+  ],
+  "cnn_mejorada_config": {
+    "arquitectura": "PetCNN 4 bloques",
+    "img_size": 64,
+    "dropout": [
+      0.4,
+      0.3
+    ],
+    "data_augmentation": "flip 0.5, rot 15°, jitter 0.2",
+    "optimizador": "AdamW",
+    "lr": 0.002,
+    "weight_decay": 0.05,
+    "scheduler": "CosineAnnealing",
+    "early_stopping_paciencia": 8,
+    "epocas_max": 35,
+    "mejor_epoca": 34,
+    "batch": 32,
+    "seed": 1102
+  },
+  "pares_color_test": {
+    "A · MLP base": {
+      "Bombay → newfoundland": 0.21052631578947367,
+      "newfoundland → Bombay": 0.2631578947368421,
+      "samoyed → great_pyrenees": 0.2894736842105263,
+      "great_pyrenees → samoyed": 0.47368421052631576
+    },
+    "B · CNN base": {
+      "Bombay → newfoundland": 0.05263157894736842,
+      "newfoundland → Bombay": 0.10526315789473684,
+      "samoyed → great_pyrenees": 0.23684210526315788,
+      "great_pyrenees → samoyed": 0.2631578947368421
+    },
+    "C · CNN mejorada": {
+      "Bombay → newfoundland": 0.05263157894736842,
+      "newfoundland → Bombay": 0.10526315789473684,
+      "samoyed → great_pyrenees": 0.5,
+      "great_pyrenees → samoyed": 0.3157894736842105
+    },
+    "D · ResNet18 transfer": {
+      "Bombay → newfoundland": 0.02631578947368421,
+      "newfoundland → Bombay": 0.0,
+      "samoyed → great_pyrenees": 0.13157894736842105,
+      "great_pyrenees → samoyed": 0.02631578947368421
+    }
+  },
+  "umbral": 0.4,
+  "cobertura_test": 1.0,
+  "precision_aceptadas_test": 0.9605263157894737,
+  "umbral_cnn_mejorada": 0.94,
+  "cobertura_test_cnn_mejorada": 0.29385964912280704,
+  "precision_aceptadas_test_cnn_mejorada": 0.9701492537313433,
+  "kpis": [
+    {
+      "KPI": "KPI-1 Accuracy test",
+      "Meta": "≥ 80 %",
+      "Resultado (D · ResNet18 transfer)": "96.1%",
+      "¿Cumple?": "Sí"
+    },
+    {
+      "KPI": "KPI-2 F1 mínimo por raza",
+      "Meta": "≥ 0,70",
+      "Resultado (D · ResNet18 transfer)": "0.917 (samoyed)",
+      "¿Cumple?": "Sí"
+    },
+    {
+      "KPI": "KPI-3 Confusión pares de color",
+      "Meta": "< 10 % c/u",
+      "Resultado (D · ResNet18 transfer)": "3% | 0% | 13% | 3%",
+      "¿Cumple?": "No"
+    },
+    {
+      "KPI": "KPI-4 Automatización con ≥95 % precisión",
+      "Meta": "cobertura ≥ 50 %",
+      "Resultado (D · ResNet18 transfer)": "100.0% (precisión 96.1%)",
+      "¿Cumple?": "Sí"
+    },
+    {
+      "KPI": "KPI-5 Brecha train−val",
+      "Meta": "< 10 pp",
+      "Resultado (D · ResNet18 transfer)": "0.7 pp",
+      "¿Cumple?": "Sí"
+    },
+    {
+      "KPI": "KPI-6 Latencia CPU",
+      "Meta": "< 100 ms",
+      "Resultado (D · ResNet18 transfer)": "12.3 ms",
+      "¿Cumple?": "Sí"
+    }
+  ],
+  "modelo_final": "D · ResNet18 transfer"
+}
